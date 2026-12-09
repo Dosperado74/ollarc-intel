@@ -77,20 +77,22 @@ exact gpt-oss shapes) passed, and the JIT image produced correct output.
 - `patches/llama.cpp/900-sycl-aot-4gb-buffers.patch` passes the same option to `ocloc`
   (`-options -ze-intel-greater-than-4GB-buffer-required`). Verified: with the patched
   AOT image, `gpt-oss:20b` gives a correct answer on an Arc 140T, where the unpatched
-  AOT image printed only `GGGG…`. `latest-arl-h` is built with it.
+  AOT image printed only `GGGG…`. The AOT images were built with it up to
+  Ollama v0.40.17 (llama.cpp b12257).
 - Upstream report: [ggml-org/llama.cpp#31685](https://github.com/ggml-org/llama.cpp/issues/31685)
   (notes: [`docs/upstream/llama.cpp-sycl-aot-4gb.md`](upstream/llama.cpp-sycl-aot-4gb.md)).
 - Upstream fix: [ggml-org/llama.cpp#31873](https://github.com/ggml-org/llama.cpp/pull/31873),
-  **merged 2026-11-12** into `master` (`dcbff21`). When it was reviewed, its `CMakeLists.txt`
-  change was identical to our patch; the merged PR also carries further SYCL build changes
-  (no-XMX build), so the first build against a llama.cpp with `dcbff21` shows which of the
-  two cases below applies. The patch stays until Ollama pins such a build. Ollama's patch step
-  (`cmake/apply-git-patches.cmake`) skips a patch that is already applied
-  (`git apply --reverse --check`), so builds keep working once Ollama pins a llama.cpp
-  with the fix; the build log then shows *"900-sycl-aot-4gb-buffers.patch already
-  applied, skipping"* and the patch can be deleted. If upstream merges a different
-  form of the fix, the patch no longer applies and the build fails loudly (the scheduled
-  build opens an issue) instead of silently shipping kernels without the fix.
+  **merged 2026-11-12** into `master` (`dcbff21`), first in llama.cpp **b12320**. The merged
+  form differs from our patch (it also passes `-ze-opt-enable-auto-large-GRF-mode` to `ocloc`),
+  so our patch applies neither forwards nor in reverse to llama.cpp with the fix, and
+  Ollama's own "already applied" check (`cmake/apply-git-patches.cmake`) cannot skip it.
+- Since Ollama v0.40.18 (llama.cpp b12651) the pinned llama.cpp contains the fix. The patch
+  carries the line `ollarc-fixed-upstream: b12320`, and the `Dockerfile` copies it into
+  `llama/compat` only for older llama.cpp builds. Current images therefore get the fix from
+  upstream; builds of older versions (`OLLAMA_VERSION` ≤ v0.40.17 or an older
+  `LLAMA_CPP_VERSION`) still get it from the patch. The build log shows which case applied:
+  *"skipping …900-sycl-aot-4gb-buffers.patch (in llama.cpp since b12320)"* or
+  *"adding …900-sycl-aot-4gb-buffers.patch"*.
 
 ## 4. Flash attention with head size 256
 

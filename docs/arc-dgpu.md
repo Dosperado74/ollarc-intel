@@ -159,4 +159,5 @@ docker build --build-arg SYCL_DEVICE_ARCH=bmg-g21 -t ollarc-intel:bmg .         
 ```
 
 The >4 GB buffer fix ([known-issues.md §3](known-issues.md#3-models-above-4-gb-compute-garbage-with-aot-kernels))
-is applied to every AOT build, whatever the architecture.
+is in every AOT build, whatever the architecture: from upstream llama.cpp since b12320
+(Ollama ≥ v0.40.18), from `patches/llama.cpp/900-*` for older llama.cpp builds.
