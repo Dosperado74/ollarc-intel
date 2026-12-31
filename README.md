@@ -28,7 +28,7 @@ Ollama officially supports NVIDIA, AMD and (slower) Vulkan. `ipex-llm` is no lon
 
 ## Status
 
-Tested on an ASUS NUC 14 Pro+ with Core Ultra 9 285H (Arc 140T iGPU), Proxmox VE 9 LXC.
+Tested on an ASUS NUC 15 Pro+ with Core Ultra 9 285H (Arc 140T iGPU), Proxmox VE 9 LXC.
 Decode: Ollama v0.40.16 (values marked ¹: v0.40.14). Prefill: v0.40.14 with the prompt length given:
 
 | Model | Result | Prefill | Decode |

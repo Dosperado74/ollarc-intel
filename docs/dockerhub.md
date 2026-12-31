@@ -13,7 +13,7 @@ Source, docs and issues: **https://github.com/Dosperado74/ollarc-intel**
 
 ## Performance
 
-ASUS NUC 14 Pro+, Core Ultra 9 285H (Arc 140T iGPU), tag `latest-arl-h`, 100 % GPU:
+ASUS NUC 15 Pro+, Core Ultra 9 285H (Arc 140T iGPU), tag `latest-arl-h`, 100 % GPU:
 
 | Model | Prefill | Decode |
 |---|---|---|
